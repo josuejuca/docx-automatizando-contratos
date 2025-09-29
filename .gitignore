@@ -2,3 +2,5 @@ venv/
 __pycache__/
 main.py
 uvicorn.log
+install-ubuntu.md
+llm.md

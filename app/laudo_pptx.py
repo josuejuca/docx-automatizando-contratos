@@ -134,7 +134,7 @@ def grafico_trimestral_png(
     ax.set_xticks(X)
     ax.set_xticklabels(x_labels)
 
-    ax.plot(X, y_vend, marker="o", markersize=6, linewidth=2.5, color="#7a2be2")  # roxo
+    ax.plot(X, y_vend, marker="o", markersize=6, linewidth=2.5, color="#730D83")  # roxo
     ax.plot(X, y_anun, marker="o", markersize=6, linewidth=2.5, color="#f39c12")  # laranja
 
     plt.tight_layout(pad=0)
@@ -164,7 +164,7 @@ def grafico_area_mensal_png(
     step = 5000.0
     ymax = max(step, math.ceil(max(valid) / step) * step)
 
-    purple = "#7a2be2"
+    purple = "#730D83"
     grid_c  = "#46484C"
     axis_c  = "#e6e6e6"
     txt_c   = "#46484C"
