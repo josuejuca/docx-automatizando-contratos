@@ -22,7 +22,7 @@ from PIL import Image
 import uuid
 
 # conversão PPTX -> PDF via utilitário único
-from utils.office_pdf import convert_pptx_to_pdf
+from utils.converter import convert_to_pdf
 
 # Prefixo de pasta no /tmp (ex.: /tmp/laudo_<UUID>)
 LAUDO_PREFIX = "laudo_"
@@ -447,11 +447,17 @@ def render_laudo(
     prs.save(out_pptx)
 
     pdf_path = work / f"{rid}.pdf"
-    pdf_ok = convert_pptx_to_pdf(out_pptx, out_dir=work)  # usa utilitário único (timeout, fonts, fallback)
+    source = ""
+    try:
+        source = convert_to_pdf(out_pptx, out_dir=work)  # motor detectado (libreoffice | microsoft-office)
+    except Exception as e:
+        print(f"[laudo] falha na conversão para PDF: {e}")
+    pdf_ok = bool(source) and pdf_path.exists()
 
     return {
         "id": rid,
         "dir": str(work),
         "pptx_path": str(out_pptx),
-        "pdf_path": str(pdf_path) if pdf_ok and pdf_path.exists() else ""
+        "pdf_path": str(pdf_path) if pdf_ok else "",
+        "source": source,
     }

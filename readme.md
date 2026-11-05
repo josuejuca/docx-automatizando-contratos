@@ -1,4 +1,21 @@
-# API - Gerador de Contratos
+# API - Gerador de Contratos (v0.6.0)
+
+## Entrypoints e motor de conversão
+
+| Arquivo | Uso | Motor preferido |
+|---|---|---|
+| `app_run.py` | híbrido, detecta o SO | Linux → `libreoffice`, Windows → `microsoft-office` |
+| `app_linux.py` | Linux | `libreoffice` (cai no Office se faltar) |
+| `app_windows.py` | Windows | `microsoft-office` (cai no LibreOffice se faltar) |
+
+```bash
+uvicorn app_run:app --host 0.0.0.0 --port 8000
+```
+
+- Detecção em `utils/engine.py`; conversão em `utils/converter.py`.
+- Forçar motor: variável de ambiente `OFFICE_ENGINE=libreoffice` ou `microsoft-office`.
+- Toda resposta de sucesso traz `"source"` com o motor usado (ex.: `"source": "microsoft-office"`); `GET /` retorna `version`, `os` e `source`.
+- Windows: `pip install -r req_windows.txt` (inclui `pywin32`; requer Word/PowerPoint instalados).
 
 ### Ubuntu - Debian  
 
