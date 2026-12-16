@@ -27,6 +27,8 @@ __version__ = "0.6.0"
 # Motor preferido; cada entrypoint (app_linux/app_windows) define antes de importar.
 # O fallback para o outro motor é automático quando o preferido não está instalado.
 PREFER = os.environ.get("OFFICE_ENGINE") or None
+# Base pública usada nos links devolvidos pelos endpoints do gerador.
+PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "https://qb-bk.juk.re").rstrip("/")
 # Força a localidade para português (para formatar data e número corretamente)
 try:
     locale.setlocale(locale.LC_TIME, 'pt_BR.utf8')
@@ -170,8 +172,8 @@ def gerar_pdf_autorizacao(dados: PayloadAutorizacao):
         "source": source,
         "pdf_name": pdf_name,
         "docx_name": docx_name,
-        "docx_url": f"https://docx.imogo.com.br/download/{docx_name}",
-        "pdf_url": f"https://docx.imogo.com.br/download/{pdf_name}"
+        "docx_url": f"{PUBLIC_BASE_URL}/download/{docx_name}",
+        "pdf_url": f"{PUBLIC_BASE_URL}/download/{pdf_name}"
     }
 
 # fim autorizaçao de venda
@@ -240,8 +242,8 @@ async def gerar_pdf_contrato_corretagem(dados: DadosContrato):
             "source": source,
             "pdf_name": pdf_name,
             "docx_name": docx_name,
-            "docx_url": f"https://docx.imogo.com.br/download/{docx_name}",
-            "pdf_url": f"https://docx.imogo.com.br/download/{pdf_name}"
+            "docx_url": f"{PUBLIC_BASE_URL}/download/{docx_name}",
+            "pdf_url": f"{PUBLIC_BASE_URL}/download/{pdf_name}"
         }
     except Exception as e:
         return JSONResponse(status_code=500, content={"status": "erro", "mensagem": str(e)})
@@ -293,8 +295,8 @@ async def gerar_pdf_declaracao_visita(dados: DeclaracaoVisitaPayload):
             "source": source,
             "pdf_name": pdf_name,
             "docx_name": docx_name,
-            "docx_url": f"https://docx.imogo.com.br/download/{docx_name}",
-            "pdf_url": f"https://docx.imogo.com.br/download/{pdf_name}"
+            "docx_url": f"{PUBLIC_BASE_URL}/download/{docx_name}",
+            "pdf_url": f"{PUBLIC_BASE_URL}/download/{pdf_name}"
         }
 
     except Exception as e:
@@ -389,8 +391,8 @@ async def gerar_pdf_promessa(dados: DadosPromessa):
             "source": source,
             "pdf_name": pdf_name,
             "docx_name": docx_name,
-            "docx_url": f"https://docx.imogo.com.br/download/{docx_name}",
-            "pdf_url": f"https://docx.imogo.com.br/download/{pdf_name}"
+            "docx_url": f"{PUBLIC_BASE_URL}/download/{docx_name}",
+            "pdf_url": f"{PUBLIC_BASE_URL}/download/{pdf_name}"
         }
 
     except Exception as e:
@@ -458,8 +460,8 @@ def gerar_pdf_laudo(req: LaudoRequest):
             "source": result.get("source", ""),
             "pdf_name": pdf_name,
             "pptx_name": pptx_name,
-            "pptx_url": f"https://docx.imogo.com.br/download/{pptx_name}",
-            "pdf_url": f"https://docx.imogo.com.br/download/{pdf_name}" if has_pdf else ""
+            "pptx_url": f"{PUBLIC_BASE_URL}/download/{pptx_name}",
+            "pdf_url": f"{PUBLIC_BASE_URL}/download/{pdf_name}" if has_pdf else ""
         }
     except Exception as e:
         return JSONResponse(status_code=500, content={"status":"erro","mensagem": str(e)})
