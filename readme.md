@@ -78,12 +78,12 @@ Se gerar o `.pdf`, está 100% funcional.
 
 ---
 
-### ✅ 6. No painel DNS da `imogo.com.br`
+### ✅ 6. No painel DNS
 
 Adicione um **registro A**:
 
 - **Tipo**: A  
-- **Nome**: `docx`  
+- **Nome**: `qb-bk`  
 - **Valor**: IP público do seu servidor (ex: `189.2.33.10`)  
 - **TTL**: 5 min ou automático
 
@@ -91,12 +91,12 @@ Adicione um **registro A**:
 
 ### ✅ 7. Configurar NGINX (proxy reverso)
 
-Crie o arquivo `/etc/nginx/sites-available/docx.imogo.com.br`:
+Crie o arquivo `/etc/nginx/sites-available/qb-bk.juk.re`:
 
 ```nginx
 server {
     listen 80;
-    server_name docx.imogo.com.br;
+    server_name qb-bk.juk.re;
 
     location / {
         proxy_pass http://127.0.0.1:8000;
@@ -109,7 +109,7 @@ server {
 Ative o site:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/docx.imogo.com.br /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/qb-bk.juk.re /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 ```
@@ -122,16 +122,16 @@ Se quiser HTTPS gratuito:
 
 ```bash
 sudo apt install certbot python3-certbot-nginx
-sudo certbot --nginx -d docx.imogo.com.br
+sudo certbot --nginx -d qb-bk.juk.re
 ```
 
 ---
 
 ### ✅ Resultado:
 
-Agora, ao acessar docx.imogo.com.br, você estará acessando sua API FastAPI rodando na porta `8000`.
+Agora, ao acessar qb-bk.juk.re, você estará acessando sua API FastAPI rodando na porta `8000`.
 
-`Esse é um exemplo usando o dominio da imogo.com.br, se você quiser usar (e deve) o seu dominio faça todos os passos trocando apenas o docx.imogo.com.br por <seu_dominio>`
+`Esse é um exemplo usando o domínio qb-bk.juk.re; para usar outro domínio, ajuste o server_name do NGINX e a variável PUBLIC_BASE_URL.`
 
 ### Utils
 
